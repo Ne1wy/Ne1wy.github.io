@@ -262,7 +262,7 @@ footer{color:var(--ink2)}
       <div class="prj" id="prj"></div></section>
 
     <section class="pn" id="cotizar"><h2 class="h"><span class="n">04</span>COTIZAR<span class="hatch"></span><small>S/ PEN</small></h2>
-      <div class="term"><div><span class="p">rana@studio:~$</span> cotizar --servicios</div><div id="opts"></div>
+      <div class="term"><div><span class="p">mavie@studio:~$</span> cotizar --servicios</div><div id="opts"></div>
       <div class="tot">TOTAL ≈ <span id="tot">S/ 0</span> <span class="blink">_</span></div><div id="totd" style="font-size:13px;color:#7affb4"></div>
       <div style="margin-top:12px"><a class="gl" href="#pedido" id="totgo">pedir esto »</a></div></div>
       <p class="mono" style="font-size:12px;color:var(--ink2);margin:8px 0 0">precios referenciales; el final se confirma antes de empezar.</p></section>
@@ -272,12 +272,13 @@ footer{color:var(--ink2)}
       <form class="form bd" id="f" style="display:grid">
         <div class="radio" role="radiogroup" aria-label="Qué necesitas"><label><input type="radio" name="t" value="Editor" checked> editor</label><label><input type="radio" name="t" value="Programador"> programador</label><label><input type="radio" name="t" value="Ambos"> los dos</label></div>
         <div class="two"><label>tu nombre<input id="nom" required autocomplete="name"></label><label>negocio o canal<input id="neg"></label></div>
+        <div class="two"><label>tu correo<input id="mail" type="email" required autocomplete="email" placeholder="para enviarte la propuesta"></label><label>instagram o celular (opcional)<input id="tel" autocomplete="tel"></label></div>
+        <input type="checkbox" name="botcheck" id="bot" tabindex="-1" autocomplete="off" style="display:none">
         <label>¿qué necesitas?<textarea id="msg" required placeholder="ej.: editar 8 reels al mes para mi restaurante / una web con carta y pedidos"></textarea></label>
         <div class="two"><label>presupuesto<select id="pre"><option>menos de S/ 300</option><option selected>S/ 300 a S/ 800</option><option>S/ 800 a S/ 1,500</option><option>más de S/ 1,500</option></select></label><label>¿para cuándo?<select id="pla"><option>esta semana</option><option selected>en 2 semanas</option><option>este mes</option><option>sin apuro</option></select></label></div>
         <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn98" type="reset">borrar</button><button class="btn98" style="font-weight:700">enviar »</button></div>
       </form></div>
       <div class="chat" id="chat" aria-live="polite"><div class="who">MA'VIE dice:</div><div class="say" id="say"></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="gl" id="wa" href="#" target="_blank" rel="noopener">enviar por whatsapp »</a><button class="btn98" id="cp" type="button">copiar pedido</button></div>
         <p class="mono" id="wan" style="font-size:12px;margin:8px 0 0"></p></div></section>
   </main>
 
@@ -298,7 +299,7 @@ footer{color:var(--ink2)}
 <script>
 {
 
-const WHATSAPP = "";            
+const FORM_KEY = "83bf6427-20d0-4e09-8698-a6028e0e4a4e";
 const VIDEOS = { cortos: [], largos: [] };  
 
 const $=id=>document.getElementById(id);
@@ -348,7 +349,7 @@ const nc=$('noise'),nx=nc.getContext('2d');let tab='cortos',idx=0;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function stat(){const im=nx.createImageData(160,90);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=v*.25;im.data[i+1]=v;im.data[i+2]=v*.55;im.data[i+3]=255}nx.putImageData(im,0,0);if(!calm)setTimeout(()=>requestAnimationFrame(stat),60)})();
 function tv(){const L=VIDEOS[tab],s=$('scr');s.classList.toggle('v',tab==='cortos');s.querySelector('video')?.remove();
- if(!L.length){nc.style.display='';const sp=document.createElement('span');sp.textContent=tab==='cortos'?'CH.02 · SHORTS\nshowreel en preparación\npide muestras por whatsapp':'CH.03 · VIDEOS LARGOS\nshowreel en preparación\npide muestras por whatsapp';sp.style.cssText='white-space:pre-line;background:#001d0de6;padding:14px 18px;border:1px solid #4dff9a66';$('tvmsg').replaceChildren(sp);return}
+ if(!L.length){nc.style.display='';const sp=document.createElement('span');sp.textContent=tab==='cortos'?'CH.02 · SHORTS\nshowreel en preparación\npide muestras en el formulario':'CH.03 · VIDEOS LARGOS\nshowreel en preparación\npide muestras en el formulario';sp.style.cssText='white-space:pre-line;background:#001d0de6;padding:14px 18px;border:1px solid #4dff9a66';$('tvmsg').replaceChildren(sp);return}
  const v=L[idx%L.length];const el=document.createElement('video');el.src=v.src;el.muted=true;el.loop=true;el.playsInline=true;el.autoplay=true;el.controls=true;el.setAttribute('aria-label',v.titulo||'video');s.prepend(el);nc.style.display='none';$('tvmsg').textContent=''}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;idx=0;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b));beep(520);tv()}));
 $('ch').addEventListener('click',()=>{idx++;beep(440);tv()});tv();
@@ -371,16 +372,26 @@ function prop(tipo,m){const t=m.toLowerCase(),r=[];
  if(tipo!=='Programador'){if(/largo|youtube|vlog|podcast|entrevista|documental/.test(t))r.push(['edición de video largo para YouTube','desde S/ 120 por video','3 a 5 días']);if(/reel|short|tiktok|instagram|redes/.test(t)||!r.length)r.push(['edición de reels o shorts con subtítulos, música y efectos','desde S/ 35 por video, o S/ 300 el pack de 8','1 a 3 días'])}
  if(tipo!=='Editor'){if(/tienda|carrito|vender|catálogo|catalogo|productos/.test(t))r.push(['tienda online con carrito y pedidos a WhatsApp','desde S/ 1,100','7 a 10 días']);else if(/carta|menú|menu|restaurante|pollería|polleria|reserva|turno|cita/.test(t))r.push(['web con carta o reservas','desde S/ 750','5 a 7 días']);else r.push(['landing page con WhatsApp, mapa y redes','desde S/ 350','3 a 5 días'])}
  return r}
-let pedido='';
-$('f').addEventListener('submit',e=>{e.preventDefault();const tipo=document.querySelector('[name=t]:checked').value,nom=$('nom').value.trim(),neg=$('neg').value.trim(),m=$('msg').value.trim(),pre=$('pre').value,pla=$('pla').value;if(!nom||!m)return;
- const say=$('say');say.textContent='';const add=(tg,tx)=>{const el=document.createElement(tg);el.textContent=tx;el.style.margin='0 0 6px';say.appendChild(el);return el};
- add('p',`¡hola ${nom}! gracias por escribir${neg?' desde '+neg:''}. con lo que me cuentas te propongo:`);
- const ul=document.createElement('ul');ul.style.margin='0 0 6px';prop(tipo,m).forEach(x=>{const li=document.createElement('li');li.textContent=`${x[0]}: ${x[1]}, listo en ${x[2]}.`;ul.appendChild(li)});say.appendChild(ul);
- add('p',`anoté tu presupuesto (${pre}) y tu plazo (${pla}). te escribo en menos de 24 horas con la propuesta final.`);
- pedido=`Hola, soy ${nom}${neg?' de '+neg:''}.\nNecesito: ${tipo==='Ambos'?'editor y programador':tipo.toLowerCase()}.\n${m}\nPresupuesto: ${pre}\nPlazo: ${pla}`;
- const wa=$('wa');if(WHATSAPP){wa.style.display='';wa.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(pedido);$('wan').textContent='> toca el botón y tu pedido me llega por whatsapp.'}else{wa.style.display='none';$('wan').textContent='> copia tu pedido y mándalo por whatsapp o instagram.'}
- $('chat').classList.add('on');beep(990);$('chat').scrollIntoView({behavior:'smooth',block:'center'})});
-$('cp').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(pedido);e.target.textContent='¡copiado!'}catch(_){e.target.textContent='no se pudo copiar'}});
+$('f').addEventListener('submit',async e=>{e.preventDefault();const tipo=document.querySelector('[name=t]:checked').value,nom=$('nom').value.trim(),neg=$('neg').value.trim(),mail=$('mail').value.trim(),tel=$('tel').value.trim(),m=$('msg').value.trim(),pre=$('pre').value,pla=$('pla').value;if(!nom||!m||!mail)return;
+ const btn=e.submitter||$('f').querySelector('button:not([type=reset])'),say=$('say'),wan=$('wan');
+ const add=(tg,tx)=>{const el=document.createElement(tg);el.textContent=tx;el.style.margin='0 0 6px';say.appendChild(el);return el};
+ const ofertas=prop(tipo,m);
+ btn.disabled=true;btn.textContent='enviando…';say.textContent='';wan.textContent='';
+ let ok=false;
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+   access_key:FORM_KEY,subject:`Nuevo pedido: ${tipo} · ${nom}${neg?' ('+neg+')':''}`,from_name:"MA'VIE PROYECT web",replyto:mail,botcheck:$('bot').checked,
+   nombre:nom,negocio:neg||'-',correo:mail,contacto:tel||'-',necesita:tipo==='Ambos'?'editor y programador':tipo.toLowerCase(),mensaje:m,presupuesto:pre,plazo:pla,
+   propuesta_automatica:ofertas.map(x=>`${x[0]}: ${x[1]}, ${x[2]}`).join(' | ')})});
+  ok=(await r.json()).success===true}catch(_){ok=false}
+ btn.disabled=false;btn.textContent='enviar »';
+ if(ok){
+  add('p',`¡hola ${nom}! tu pedido llegó${neg?' (de '+neg+')':''}. con lo que me cuentas te propongo:`);
+  const ul=document.createElement('ul');ul.style.margin='0 0 6px';ofertas.forEach(x=>{const li=document.createElement('li');li.textContent=`${x[0]}: ${x[1]}, listo en ${x[2]}.`;ul.appendChild(li)});say.appendChild(ul);
+  add('p',`anoté tu presupuesto (${pre}) y tu plazo (${pla}). te escribo a ${mail} en menos de 24 horas con la propuesta final.`);
+  wan.textContent='> pedido recibido ✓';$('f').reset();beep(990)
+ }else{
+  add('p','uy, no se pudo enviar tu pedido. revisa tu conexión e inténtalo de nuevo en un momento.');wan.textContent='> error al enviar';beep(220)}
+ $('chat').classList.add('on');$('chat').scrollIntoView({behavior:'smooth',block:'center'})});
 }
 </script>
 </body>
