@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alameda Barbería · Lima</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--ink:#111;--bone:#f4f0e8;--brass:#b08d57;--mute:#77716a;--line:#d9d2c5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bone);color:var(--ink);font:16px/1.65 Inter,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.demo{background:#39ff88;color:#111;text-align:center;font-size:12px;padding:5px}.demo a{color:#111;font-weight:600}
+.ann{background:var(--ink);color:var(--bone);text-align:center;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:9px 12px}
+header{position:sticky;top:0;z-index:10;background:var(--bone);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
+header nav{display:flex;gap:26px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+header nav a,.right a{color:var(--ink);text-decoration:none}
+.crest{display:grid;place-items:center;text-decoration:none;color:var(--ink)}
+.crest svg{width:64px;height:64px}
+.right{display:flex;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;font:600 12px Inter;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;color:var(--ink);background:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bone)}
+.btn.solid{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.btn.light{color:#fff}.btn.light:hover{background:#fff;color:var(--ink)}
+.hero{position:relative;height:min(86vh,760px);color:#fff;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero img{position:absolute;inset:0;filter:grayscale(.35) contrast(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#000a)}
+.hero .c{position:relative;z-index:1;padding:0 16px}
+.eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--brass)}
+h1{font:600 clamp(48px,8vw,104px)/.98 "Cormorant Garamond",serif;margin:14px 0 18px;letter-spacing:-1px}
+h1 i{font-weight:500}
+.hero p{font-size:17px;max-width:44ch;margin:0 auto 28px;opacity:.9}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:clamp(64px,9vw,120px) max(4vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+h2{font:600 clamp(38px,5.4vw,66px)/1 "Cormorant Garamond",serif;margin:10px 0 18px;letter-spacing:-.5px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.split .ph{aspect-ratio:4/5;overflow:hidden}
+.lead{font-size:18px;color:#3d3a36}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+.feat b{font:600 22px "Cormorant Garamond",serif;display:block}
+.feat span{font-size:14px;color:var(--mute)}
+.dark{background:var(--ink);color:var(--bone)}
+.dark .lead{color:#bdb6aa}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;margin-top:40px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:22px 0;border-bottom:1px solid #ffffff22;background:none;border-left:0;border-right:0;border-top:0;color:inherit;text-align:left;font:inherit;cursor:pointer;width:100%}
+.it .nm{font:600 25px "Cormorant Garamond",serif;display:flex;gap:12px;align-items:baseline}
+.it .nm::after{content:"";flex:1;border-bottom:1px dotted #ffffff44}
+.it .pr{font:600 25px "Cormorant Garamond",serif;color:var(--brass)}
+.it small{grid-column:1/-1;color:#a29b8f;font-size:14px}
+.it[aria-pressed=true] .nm{color:var(--brass)}
+.it[aria-pressed=true] small::before{content:"✓ agregado · ";color:var(--brass)}
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:10px;margin-top:40px}
+.gal figure{margin:0;overflow:hidden;position:relative}
+.gal figure:first-child{grid-row:1/3}
+.gal img{transition:transform .6s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 8px #000}
+.book{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:36px;align-items:start}
+.lbl{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:26px}
+.days button,.hrs button{min-height:64px;border:1px solid var(--line);background:#fff;font:500 13px Inter;cursor:pointer;color:var(--ink)}
+.days button b{display:block;font:600 24px "Cormorant Garamond",serif}
+.hrs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.hrs button{min-height:48px}
+.days button[aria-pressed=true],.hrs button[aria-pressed=true]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.hrs button:disabled{text-decoration:line-through}
+.sum{background:#fff;border:1px solid var(--line);padding:30px}
+.sum h3{font:600 30px "Cormorant Garamond",serif;margin:0 0 16px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0 0 26px;font-size:15px}
+.sum dt{color:var(--mute)}.sum dd{margin:0;text-align:right}
+.sum .btn{width:100%}
+.sum .btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+.visit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:30px}
+.visit b{display:block;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--brass);margin-bottom:8px}
+footer{background:var(--ink);color:#8d877d;text-align:center;padding:50px 16px;font-size:13px}
+footer svg{width:72px;height:72px;margin:0 auto 14px;display:block}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+@media(max-width:860px){header{grid-template-columns:auto 1fr}header nav{display:none}.crest{justify-self:start}.split,.book,.menu{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}.gal figure:first-child{grid-row:auto;grid-column:1/-1}.visit,.feat{grid-template-columns:1fr}.hrs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Proyecto de muestra · MA'VIE PROYECT · <a href="../index.html#webs">volver al portafolio</a></div>
+<div class="ann">Reserva online · Martes a domingo · 10:00 – 21:00</div>
+<header>
+  <nav><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#galeria">Galería</a></nav>
+  <a class="crest" href="#top" aria-label="Alameda Barbería, inicio"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="41" fill="none" stroke="currentColor" stroke-width=".8"/><path id="arc" d="M18 50a32 32 0 0 1 64 0" fill="none"/><text font-family="Inter" font-size="9" letter-spacing="3" font-weight="600"><textPath href="#arc" startOffset="50%" text-anchor="middle">ALAMEDA</textPath></text><g stroke="currentColor" stroke-width="2.4" fill="none"><circle cx="40" cy="68" r="5"/><circle cx="60" cy="68" r="5"/><path d="M43 64l17-24M57 64L40 40"/></g><text x="50" y="88" font-family="Inter" font-size="6" letter-spacing="2" text-anchor="middle">LIMA · PERÚ</text></svg></a>
+  <div class="right"><a class="btn" href="#reserva">Reservar</a></div>
+</header>
+
+<div class="hero" id="top">
+  <img src="../img/bar-hero.jpg" alt="Cliente sentado en la silla del barbero">
+  <div class="c"><div class="eyebrow">Barbería de barrio · Oficio de siempre</div><h1>El corte que<br><i>te mereces</i></h1><p>Tijera, navaja y toalla caliente. Reserva tu hora y llega directo a la silla, sin colas.</p>
+  <div class="ctas"><a class="btn light" href="#reserva" style="background:#fff;color:#111">Reservar turno</a><a class="btn light" href="#servicios">Ver servicios</a></div></div>
+</div>
+
+<section id="nosotros"><div class="wrap split">
+  <div class="ph"><img src="../img/bar-sillas.jpg" alt="Interior de la barbería con sillas de cuero"></div>
+  <div><div class="eyebrow">Nosotros</div><h2>Un lugar para sentarse con calma</h2>
+  <p class="lead">A una cuadra de la Alameda de los Descalzos. Cortes clásicos y modernos, barba con navaja y una buena conversación mientras tanto.</p>
+  <div class="feat"><div><b>Con cita</b><span>Llegas y te atendemos a tu hora.</span></div><div><b>Navaja</b><span>Perfilado y afeitado tradicional.</span></div><div><b>Productos</b><span>Ceras y aceites para llevar.</span></div></div></div>
+</div></section>
+
+<section class="dark" id="servicios"><div class="wrap">
+  <div class="eyebrow">Servicios</div><h2>Carta de cortes</h2><p class="lead">Toca los servicios que quieres; se suman a tu reserva.</p>
+  <div class="menu" id="menu"></div></div></section>
+
+<section id="galeria"><div class="wrap">
+  <div class="eyebrow">Galería</div><h2>Trabajo de la semana</h2>
+  <div class="gal"><figure><img src="../img/bar-fade.jpg" alt="Corte degradado" loading="lazy"><figcaption>Fade medio</figcaption></figure><figure><img src="../img/bar-corte.jpg" alt="Corte con máquina" loading="lazy"><figcaption>Corte clásico</figcaption></figure><figure><img src="../img/bar-afeitar.jpg" alt="Afeitado con brocha" loading="lazy"><figcaption>Barba con navaja</figcaption></figure><figure><img src="../img/bar-herram.jpg" alt="Tijeras y peines" loading="lazy"><figcaption>Herramientas</figcaption></figure><figure><img src="../img/bar-tijera.jpg" alt="Corte a tijera" loading="lazy"><figcaption>Tijera</figcaption></figure></div>
+</div></section>
+
+<section id="reserva" style="background:#ebe5d9"><div class="wrap">
+  <div class="eyebrow">Reserva</div><h2>Elige día y hora</h2>
+  <div class="book"><div><p class="lbl">Día</p><div class="days" id="days"></div><p class="lbl">Hora</p><div class="hrs" id="hrs"></div></div>
+  <div class="sum"><h3>Tu reserva</h3><dl id="tk"></dl><a class="btn solid" id="go" href="#" target="_blank" rel="noopener" aria-disabled="true">Confirmar por WhatsApp</a></div></div>
+</div></section>
+
+<section><div class="wrap"><div class="eyebrow">Visítanos</div><h2>Te esperamos</h2>
+  <div class="visit"><div><b>Dirección</b>Jr. de ejemplo 245, Lima<br>A una cuadra de la Alameda</div><div><b>Horario</b>Martes a domingo<br>10:00 – 21:00 · Lunes cerrado</div><div><b>Pagos</b>Efectivo, Yape, Plin y tarjeta</div></div></div></section>
+
+<footer><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#b08d57" stroke-width="2"/><g stroke="#b08d57" stroke-width="2.4" fill="none"><circle cx="40" cy="62" r="5"/><circle cx="60" cy="62" r="5"/><path d="M43 58l17-24M57 58L40 34"/></g></svg>ALAMEDA BARBERÍA · LIMA, PERÚ</footer>
+<script>
+{
+const S=[["Corte clásico","Tijera y máquina, lavado y peinado",30,40],["Fade / degradado","Bajo, medio o alto, con acabado a navaja",35,45],["Barba completa","Toalla caliente, perfilado y aceite",25,30],["Corte + barba","El servicio completo",55,70],["Afeitado tradicional","Navaja, espuma caliente y bálsamo",30,35],["Corte niño","Hasta 12 años",22,30]];
+const sel=new Set([0]);let d=null,h=null;
+const D=['dom','lun','mar','mié','jue','vie','sáb'],now=new Date(),days=[...Array(7)].map((_,i)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+i));
+const H=['10:00','11:00','12:00','13:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+const busy=(i,x)=>((i*7+parseInt(x)*3)%5===2);
+const $=id=>document.getElementById(id);
+const fd=x=>x.toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'});
+function draw(){
+ $('menu').innerHTML=S.map((s,i)=>`<button class="it" data-s="${i}" aria-pressed="${sel.has(i)}"><span class="nm">${s[0]}</span><span class="pr">S/ ${s[2]}</span><small>${s[1]} · ${s[3]} min</small></button>`).join('');
+ $('days').innerHTML=days.map((x,i)=>`<button data-d="${i}" aria-pressed="${d===i}" ${x.getDay()===1?'disabled':''}>${i?D[x.getDay()]:'hoy'}<b>${x.getDate()}</b></button>`).join('');
+ $('hrs').innerHTML=H.map(x=>`<button data-h="${x}" aria-pressed="${h===x}" ${d===null||busy(d,x)?'disabled':''}>${x}</button>`).join('');
+ const c=[...sel].map(i=>S[i]),t=c.reduce((a,s)=>a+s[2],0),m=c.reduce((a,s)=>a+s[3],0),ok=c.length&&d!==null&&h;
+ const tk=$('tk');tk.innerHTML='';[['Servicio',c.length?c.map(s=>s[0]).join(' + '):'Elige en la carta'],['Día',d!==null?fd(days[d]):'—'],['Hora',h||'—'],['Duración',m?m+' min':'—'],['Total',t?'S/ '+t:'—']].forEach(([a,b])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=a;dd.textContent=b;tk.append(dt,dd)});
+ const go=$('go');go.setAttribute('aria-disabled',!ok);if(ok)go.href='https://wa.me/?text='+encodeURIComponent(`Hola Alameda, quiero reservar:\n${c.map(s=>s[0]).join(' + ')}\n${fd(days[d])} a las ${h}\nTotal: S/ ${t}`)}
+document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.s){const i=+b.dataset.s;sel.has(i)?sel.delete(i):sel.add(i)}if(b.dataset.d){d=+b.dataset.d;h=null}if(b.dataset.h)h=b.dataset.h;draw()});
+draw();
+}
+</script>
+</body>
+</html>
